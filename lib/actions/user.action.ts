@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
@@ -34,11 +35,35 @@ export async function signUp({ firstName, lastName, email, password }: SignUpInp
     throw new Error("Password must be at least 8 characters.");
   }
 
+  const requestHeaders = headers();
+  const configuredRedirect = process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL;
+  const requestHost =
+    requestHeaders.get("x-forwarded-host")?.split(",")[0]?.trim() ??
+    requestHeaders.get("host");
+  const requestOrigin = requestHeaders.get("origin");
+  const forwardedProtocol =
+    requestHeaders.get("x-forwarded-proto")?.split(",")[0]?.trim() ??
+    (process.env.NODE_ENV === "development" ? "http" : "https");
+
+  let emailRedirectTo = configuredRedirect;
+  if (!emailRedirectTo) {
+    if (!requestHost) {
+      throw new Error("Unable to prepare email confirmation. Please try again.");
+    }
+
+    const siteOrigin = `${forwardedProtocol}://${requestHost}`;
+    if (requestOrigin && new URL(requestOrigin).host.toLowerCase() !== requestHost.toLowerCase()) {
+      throw new Error("Unable to prepare email confirmation. Please try again.");
+    }
+    emailRedirectTo = `${siteOrigin}/auth/callback`;
+  }
+
   const supabase = createSupabaseServerClient();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
+      emailRedirectTo,
       data: {
         first_name: firstName.trim(),
         last_name: lastName.trim(),
@@ -46,7 +71,21 @@ export async function signUp({ firstName, lastName, email, password }: SignUpInp
     },
   });
 
-  if (error) throw new Error(error.message);
+  if (error) {
+    const errorCode = (error as { code?: string }).code;
+    if (errorCode === "over_email_send_rate_limit" || error.status === 429) {
+      throw new Error(
+        "Supabase temporarily limited verification emails. Please try again later. For reliable public signups, the project needs a custom SMTP provider configured for Supabase Auth."
+      );
+    }
+    if (errorCode === "email_exists" || errorCode === "user_already_exists") {
+      throw new Error("If an account already exists for this email, sign in instead.");
+    }
+    if (errorCode === "weak_password" || errorCode === "email_address_invalid") {
+      throw new Error(error.message);
+    }
+    throw new Error("We couldn't complete sign-up right now. Please try again.");
+  }
   if (!data.user) throw new Error("Supabase did not return a new user.");
 
   let accountEmail: EmailDeliveryResult;

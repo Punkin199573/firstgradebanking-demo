@@ -53,7 +53,7 @@ const AuthForm = ({ type }: AuthFormProps) => {
           setMessage(
             `Account created. Check your email to confirm your address. ${
               result.accountEmail.sent
-                ? "Your account account details were emailed."
+                ? "Your account details were emailed."
                 : `The account-details email was not sent: ${result.accountEmail.reason}`
             }`
           );
