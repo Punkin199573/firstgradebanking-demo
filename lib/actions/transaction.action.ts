@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { formatTransactionEmail, sendTransactionalEmail } from "@/lib/email";
+import { sendTransactionNotification } from "@/lib/email";
 
 type DemoTransferInput = {
   senderAccountId: string;
@@ -98,19 +98,16 @@ export async function createTransferRequest({
   if (error) throw new Error(`Transfer failed: ${error.message}`);
   if (!data) throw new Error("The transfer did not return a receipt.");
 
-  const email = await sendTransactionalEmail({
+  const email = await sendTransactionNotification({
     to: authData.user.email,
-    subject: "Your First Grade Finance transfer request is pending",
-    text: formatTransactionEmail({
-      name: memo.trim() || "Transfer request",
-      amount,
-      direction: "debit",
-      status: "pending",
-      notice:
-        "Your transfer request is awaiting a review status update.",
-      reference: data,
-      transferType: transferType.toUpperCase(),
-    }),
+    activityLabel: "transfer request submitted",
+    name: memo.trim() || "Transfer request",
+    amount,
+    direction: "debit",
+    status: "pending",
+    notice: "Your transfer request is awaiting a review status update.",
+    reference: data,
+    transferType: transferType.toUpperCase(),
   });
 
   revalidatePath("/", "layout");

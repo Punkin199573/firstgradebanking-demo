@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getLoggedInUser } from "@/lib/actions/user.action";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { formatTransactionEmail, sendTransactionalEmail } from "@/lib/email";
+import { sendTransactionNotification } from "@/lib/email";
 
 const transactionStatuses = [
   "pending",
@@ -15,7 +15,10 @@ const transactionStatuses = [
 
 type TransactionStatus = (typeof transactionStatuses)[number];
 
-async function notifyTransaction(transactionId: string) {
+async function notifyTransaction(
+  transactionId: string,
+  activityLabel: string
+) {
   const supabase = createSupabaseServerClient();
   const { data: transaction, error: transactionError } = await supabase
     .from("transactions")
@@ -49,18 +52,16 @@ async function notifyTransaction(transactionId: string) {
         .replaceAll("_", " ")
         .toUpperCase()
     : undefined;
-  return sendTransactionalEmail({
+  return sendTransactionNotification({
     to: profile.email,
-    subject: `First Grade Finance account activity: ${transaction.status.replaceAll("_", " ")}`,
-    text: formatTransactionEmail({
-      name: transaction.name,
-      amount: Number(transaction.amount),
-      direction: transaction.direction,
-      status: transaction.status,
-      notice: transaction.customer_notice,
-      reference: transaction.id,
-      transferType,
-    }),
+    activityLabel,
+    name: transaction.name,
+    amount: Number(transaction.amount),
+    direction: transaction.direction,
+    status: transaction.status,
+    notice: transaction.customer_notice,
+    reference: transaction.id,
+    transferType,
   });
 }
 
@@ -185,7 +186,7 @@ export async function adjustDemoAccountBalance(input: {
 
   if (error) throw new Error(`Balance adjustment failed: ${error.message}`);
   if (!data) throw new Error("The adjustment did not return an audit receipt.");
-  const email = await notifyTransaction(data);
+  const email = await notifyTransaction(data, "balance adjustment posted");
   revalidatePath("/", "layout");
   return { transactionId: data, email };
 }
@@ -236,7 +237,7 @@ export async function recordDemoTransaction(input: {
 
   if (error) throw new Error(`Transaction creation failed: ${error.message}`);
   if (!data) throw new Error("The transaction did not return a receipt.");
-  const email = await notifyTransaction(data);
+  const email = await notifyTransaction(data, "transaction posted");
   revalidatePath("/", "layout");
   return { transactionId: data, email };
 }
@@ -287,7 +288,7 @@ export async function updateSimulatedTransaction(input: {
 
   if (error) throw new Error(`Transaction update failed: ${error.message}`);
   if (!data) throw new Error("The transaction update did not return a receipt.");
-  const email = await notifyTransaction(data);
+  const email = await notifyTransaction(data, "transaction status updated");
   revalidatePath("/", "layout");
   return { transactionId: data, email };
 }

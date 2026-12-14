@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
-  sendTransactionalEmail,
+  sendAccountDetailsNotification,
   type EmailDeliveryResult,
 } from "@/lib/email";
 
@@ -101,7 +101,7 @@ export async function signUp({ firstName, lastName, email, password }: SignUpInp
         : supabase;
     const { data: accounts, error: accountsError } = await accountClient
       .from("bank_accounts")
-      .select("name, account_number, mask")
+      .select("name, mask")
       .eq("user_id", data.user.id)
       .order("created_at", { ascending: true });
 
@@ -115,21 +115,13 @@ export async function signUp({ firstName, lastName, email, password }: SignUpInp
           sent: false,
           reason: "No account details were created, so no account email was sent.",
         }
-        : await sendTransactionalEmail({
+        : await sendAccountDetailsNotification({
             to: data.user.email ?? email,
-            subject: "Your First Grade Finance account details",
-            text: [
-              "FIRST GRADE FINANCE · PROTOTYPE ACCOUNT DETAILS",
-              "",
-              `Welcome${firstName.trim() ? `, ${firstName.trim()}` : ""}.`,
-              "",
-              ...accounts.map(
-                (account) =>
-                  `${account.name}: account number ${account.account_number} (ending ${account.mask}).`
-              ),
-              "",
-              "Do not reply with passwords, verification codes, or sensitive financial information.",
-            ].join("\n"),
+            firstName,
+            accounts: accounts.map((account) => ({
+              name: account.name,
+              mask: account.mask,
+            })),
           });
   }
 
