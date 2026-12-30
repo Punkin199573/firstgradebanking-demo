@@ -1,16 +1,15 @@
-import AuthForm from "@/components/shared/AuthForm";
+import SignUpWizard from "@/components/shared/SignUpWizard";
 import { getLoggedInUser } from "@/lib/actions/user.action";
 import { redirect } from "next/navigation";
 import React from "react";
 
-const SignUp = async () => {
+const SignUp = async ({ searchParams }: SearchParamProps) => {
   if (await getLoggedInUser()) redirect("/");
 
-  return (
-    <section className="flex-center size-full max-sm:px-6">
-      <AuthForm type="sign-up" />
-    </section>
-  );
+  const stepParam = searchParams?.step;
+  const step = Array.isArray(stepParam) ? stepParam[0] : stepParam;
+
+  return <SignUpWizard initialStep={step === "details" ? "details" : "welcome"} />;
 };
 
 export default SignUp;

@@ -19,6 +19,11 @@ export const sidebarLinks = [
     route: "/payment-transfer",
     label: "Transfer Funds",
   },
+  {
+    imgURL: "/icons/profile.svg",
+    route: "/profile",
+    label: "Profile",
+  },
 ];
 
 export const getNavigationLinks = (role: User["role"]) => [

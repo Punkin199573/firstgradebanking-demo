@@ -11,6 +11,8 @@ declare type User = {
   name: string;
   firstName: string;
   lastName: string;
+  phoneNumber: string;
+  createdAt?: string;
   role: "user" | "admin";
 };
 
@@ -79,6 +81,7 @@ declare interface MobileNavProps {
 
 declare interface AuthFormProps {
   type: "sign-in" | "sign-up";
+  linkErrorMessage?: string;
 }
 
 declare interface BankTabItemProps {

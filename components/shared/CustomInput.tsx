@@ -1,29 +1,29 @@
 import React, { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
-import { Control, FieldPath } from "react-hook-form";
-import { z } from "zod";
-import { authFormSchema } from "@/lib/utils";
+import { Control, FieldPath, FieldValues } from "react-hook-form";
 import { FormField, FormLabel, FormControl, FormMessage } from "../ui/form";
 import { Input } from "../ui/input";
-const formSchema = authFormSchema("sign-up");
-interface CustomInput {
-  control: Control<z.infer<typeof formSchema>>;
-  name: FieldPath<z.infer<typeof formSchema>>;
+
+interface CustomInputProps<TFieldValues extends FieldValues> {
+  control: Control<TFieldValues>;
+  name: FieldPath<TFieldValues>;
   label: string;
   placeholder: string;
   autoComplete?: string;
+  hint?: string;
 }
 
-const CustomInput = ({
+function CustomInput<TFieldValues extends FieldValues>({
   control,
   name,
   label,
   placeholder,
   autoComplete,
-}: CustomInput) => {
+  hint,
+}: CustomInputProps<TFieldValues>) {
   const [passwordVisible, setPasswordVisible] = useState(false);
-  const isPassword = name === "password";
+  const isPassword = String(name) === "password";
 
   return (
     <FormField
@@ -55,12 +55,13 @@ const CustomInput = ({
                 )}
               </div>
             </FormControl>
+            {hint ? <p className="mt-1.5 text-12 text-gray-600">{hint}</p> : null}
             <FormMessage className="form-message mt-2" />
           </div>
         </div>
       )}
     />
   );
-};
+}
 
 export default CustomInput;
