@@ -3,13 +3,42 @@ import { type ClassValue, clsx } from "clsx";
 import qs from "query-string";
 import { twMerge } from "tailwind-merge";
 import { z } from "zod";
-export const authFormSchema = (type: AuthFormProps["type"]) =>
-  z.object({
-    firstName: type === "sign-in" ? z.string().optional() : z.string().min(2),
-    lastName: type === "sign-in" ? z.string().optional() : z.string().min(2),
-    email: z.string().email(),
-    password: z.string().min(8),
-  });
+
+export const emailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .email("Enter a valid email address.");
+
+export const nameSchema = (label: string) =>
+  z
+    .string()
+    .trim()
+    .min(2, `Enter your ${label}.`)
+    .max(80, `Your ${label} is too long.`);
+
+export const phoneNumberSchema = z
+  .string()
+  .trim()
+  .regex(/^\+[1-9]\d{7,14}$/, "Enter a valid mobile number with a country code.");
+
+export const passwordSchema = z
+  .string()
+  .min(8, "Password must be at least 8 characters.")
+  .max(72, "Password must be 72 characters or fewer.");
+
+export const signInSchema = z.object({
+  email: emailSchema,
+  password: z.string().min(1, "Enter your password."),
+});
+
+export const signUpSchema = z.object({
+  firstName: nameSchema("first name"),
+  lastName: nameSchema("last name"),
+  email: emailSchema,
+  phoneNumber: phoneNumberSchema,
+  password: passwordSchema,
+});
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

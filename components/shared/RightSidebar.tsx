@@ -2,6 +2,7 @@ import Link from "next/link";
 import React from "react";
 import BankCard from "./BankCard";
 import { countTransactionCategories } from "@/lib/utils";
+import { formatPhoneNumber } from "@/lib/phone";
 import Category from "./Category";
 
 const RightSidebar = ({ user, transactions, banks }: RightSidebarProps) => {
@@ -16,10 +17,18 @@ const RightSidebar = ({ user, transactions, banks }: RightSidebarProps) => {
               {user?.firstName[0]}
             </span>
           </div>
-          <div className="profile-details">
-            <h1 className="profile-name">{user?.name}</h1>
-            <p className="profile-email"> {user?.email}</p>
-          </div>
+          <Link
+            href="/profile"
+            className="profile-details profile-details-link"
+            aria-label={`View ${user?.name}'s profile`}
+          >
+            <span className="profile-name">{user?.name}</span>
+            <span className="profile-email">{user?.email}</span>
+            {user?.phoneNumber ? (
+              <span className="profile-phone">{formatPhoneNumber(user.phoneNumber)}</span>
+            ) : null}
+            <span className="profile-link-hint">View profile</span>
+          </Link>
         </div>
       </section>
       <section className="banks">
