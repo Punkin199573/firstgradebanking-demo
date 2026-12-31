@@ -151,17 +151,27 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
     }
   };
 
+  const selectTransaction = (transaction: (typeof transactions)[number]) => {
+    setSelectedTransactionId(transaction.id);
+    setTransactionStatus(transaction.status);
+    setCustomerNotice(transaction.customer_notice);
+    statusEditorRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "center",
+    });
+  };
+
   return (
-    <section className="admin-console flex h-full w-full flex-col gap-7 overflow-y-auto bg-gray-25 p-5 sm:p-8">
-      <header className="admin-hero relative overflow-hidden rounded-3xl p-5 text-white sm:p-9">
+    <section className="admin-console flex min-h-full w-full flex-col gap-7 bg-gray-25 p-4 sm:p-8">
+      <header className="admin-hero relative shrink-0 overflow-hidden rounded-3xl p-5 text-white sm:p-9">
         <div className="relative z-10 max-w-3xl">
           <p className="text-12 font-semibold uppercase tracking-[0.2em] text-teal-200">
             First Grade Finance · Operations
           </p>
-          <h1 className="mt-3 text-30 font-semibold sm:text-36">
+          <h1 className="mt-3 text-balance text-24 font-semibold sm:text-36">
             Operations overview
           </h1>
-          <p className="mt-3 max-w-2xl text-14 leading-6 text-slate-300">
+          <p className="mt-3 max-w-2xl text-pretty text-13 leading-5 text-slate-300 sm:text-14 sm:leading-6">
             Manage account accounts, transaction lifecycles, and customer
             notices. All changes are audited; no real funds move. Customer email
             alerts require the configured transactional email provider.
@@ -191,7 +201,7 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
       )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(260px,0.8fr)_minmax(0,2fr)]">
-        <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-chart">
+        <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-chart sm:p-5">
           <h2 className="text-18 font-semibold text-gray-900">Users</h2>
           <input
             className="input-class mt-4"
@@ -337,7 +347,7 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
                     onChange={(event) => setBalanceNote(event.target.value)}
                   />
                 </label>
-                <Button className="mt-4 w-full" type="submit" disabled={busy}>
+                <Button className="mt-4 min-h-11 w-full" type="submit" disabled={busy}>
                   Save balance adjustment
                 </Button>
               </form>
@@ -362,7 +372,7 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
                     onChange={(event) => setTransactionName(event.target.value)}
                   />
                 </label>
-                <div className="mt-3 grid grid-cols-2 gap-3">
+                <div className="mt-3 grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
                   <label className="flex flex-col gap-2 text-12 font-semibold text-gray-600">
                     Amount (USD)
                     <input
@@ -434,7 +444,7 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
                   balance. Notices appear in the customer transaction history
                   and are emailed when transactional email is configured.
                 </p>
-                <Button className="mt-4 w-full" type="submit" disabled={busy}>
+                <Button className="mt-4 min-h-11 w-full" type="submit" disabled={busy}>
                   Record transaction
                 </Button>
               </form>
@@ -564,7 +574,7 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
                 </p>
                 <div className="lg:col-span-2">
                   <Button
-                    className="w-full sm:w-auto"
+                    className="min-h-11 w-full sm:w-auto"
                     type="submit"
                     disabled={busy || !selectedTransaction}
                   >
@@ -580,19 +590,94 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
           </section>
 
           <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-chart">
-            <div className="border-b border-gray-200 p-5">
+            <div className="border-b border-gray-200 p-4 sm:p-5">
               <h2 className="text-18 font-semibold text-gray-900">
                 Transaction history
               </h2>
-              <p className="mt-1 text-12 text-gray-600">
+              <p className="mt-1 text-pretty text-12 leading-5 text-gray-600">
                 Ledger entries for {selectedUser?.email ?? "the selected user"}.
-                Choose a row to load it into the status editor above.
-              </p>
-              <p className="mt-2 text-11 font-medium text-teal-700 sm:hidden">
-                Swipe the table sideways to see every column.
+                Choose an entry to load it into the status editor above.
               </p>
             </div>
-            <div className="admin-table-scroll max-h-[440px] overflow-y-auto">
+
+            {transactions.length > 0 ? (
+              <ul className="flex flex-col gap-3 p-4 md:hidden" aria-label="Transaction history">
+                {transactions.map((transaction) => {
+                  const isSelected = selectedTransaction?.id === transaction.id;
+                  const accountName =
+                    data.accounts.find((item) => item.id === transaction.account_id)
+                      ?.name ?? "Account";
+                  return (
+                    <li
+                      key={transaction.id}
+                      className={`rounded-2xl border p-3 ${
+                        isSelected
+                          ? "border-teal-600 bg-teal-50"
+                          : "border-gray-200 bg-white"
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                          <p className="break-words text-14 font-semibold leading-5 text-gray-900">
+                            {transaction.name}
+                          </p>
+                          <p className="mt-1 text-12 text-gray-600">
+                            {new Date(transaction.date).toLocaleDateString(undefined, {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            })}{" "}
+                            · {accountName}
+                          </p>
+                        </div>
+                        <p
+                          className={`shrink-0 whitespace-nowrap text-14 font-bold tabular-nums ${
+                            transaction.direction === "debit"
+                              ? "text-red-600"
+                              : "text-success-700"
+                          }`}
+                        >
+                          {transaction.direction === "debit" ? "−" : "+"}
+                          {formatAmount(Number(transaction.amount))}
+                        </p>
+                      </div>
+
+                      {transaction.recipient && (
+                        <p className="mt-2 break-words rounded-xl border border-gray-200 bg-gray-25 p-2.5 text-12 leading-5 text-gray-600">
+                          To {transaction.recipient.name} ·{" "}
+                          {transaction.recipient.institution} · Account ••••
+                          {transaction.recipient.accountLast4} · Routing ••••
+                          {transaction.recipient.routingLast4 ?? "not recorded"}
+                        </p>
+                      )}
+
+                      {transaction.customer_notice && (
+                        <p className="mt-2 break-words rounded-xl border border-blue-100 bg-blue-25 p-2.5 text-12 leading-5 text-blue-900">
+                          {transaction.customer_notice}
+                        </p>
+                      )}
+
+                      <div className="mt-3 flex items-center justify-between gap-3">
+                        <StatusBadge status={transaction.status} />
+                        <button
+                          type="button"
+                          className="inline-flex min-h-11 items-center justify-center rounded-xl border border-gray-200 px-4 text-12 font-semibold text-gray-700 transition hover:border-teal-600 hover:text-teal-800"
+                          onClick={() => selectTransaction(transaction)}
+                        >
+                          {isSelected ? "Selected — edit above" : "Edit status"}
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="m-4 rounded-xl bg-gray-25 p-4 text-14 text-gray-600 md:hidden">
+                No transactions for this user.
+              </p>
+            )}
+
+            <div className="admin-table-scroll hidden max-h-[440px] overflow-y-auto md:block">
               <table className="w-full min-w-[640px] text-left text-12">
                 <thead className="sticky top-0 bg-gray-25 text-gray-600">
                   <tr>
@@ -646,15 +731,7 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
                         <button
                           type="button"
                           className="inline-flex min-h-9 items-center justify-center rounded-lg border border-gray-200 px-3 text-12 font-semibold text-gray-700 transition hover:border-teal-600 hover:text-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
-                          onClick={() => {
-                            setSelectedTransactionId(transaction.id);
-                            setTransactionStatus(transaction.status);
-                            setCustomerNotice(transaction.customer_notice);
-                            statusEditorRef.current?.scrollIntoView({
-                              behavior: "smooth",
-                              block: "center",
-                            });
-                          }}
+                          onClick={() => selectTransaction(transaction)}
                         >
                           Edit status
                         </button>

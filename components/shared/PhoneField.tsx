@@ -41,7 +41,7 @@ function PhoneField<TFieldValues extends FieldValues>({
               onBlur={field.onBlur}
               invalid={Boolean(fieldState.error)}
               describedBy={describedBy}
-              placeholder={hint ? undefined : "Mobile number"}
+              placeholder={hint ? undefined : "Phone number"}
             />
             {hint ? (
               <p id={hintId} className="text-12 text-gray-600">

@@ -20,6 +20,30 @@ const config = {
     },
     extend: {
       colors: {
+        primary: {
+          DEFAULT: "rgb(var(--ui-primary-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--ui-primary-fg-rgb) / <alpha-value>)",
+        },
+        secondary: {
+          DEFAULT: "rgb(var(--ui-secondary-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--ui-secondary-fg-rgb) / <alpha-value>)",
+        },
+        destructive: {
+          DEFAULT: "rgb(var(--ui-destructive-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--ui-destructive-fg-rgb) / <alpha-value>)",
+        },
+        accent: {
+          DEFAULT: "rgb(var(--ui-accent-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--ui-accent-fg-rgb) / <alpha-value>)",
+        },
+        background: "rgb(var(--ui-bg-rgb) / <alpha-value>)",
+        foreground: "rgb(var(--ui-fg-rgb) / <alpha-value>)",
+        muted: {
+          DEFAULT: "rgb(var(--ui-muted-rgb) / <alpha-value>)",
+          foreground: "rgb(var(--ui-muted-fg-rgb) / <alpha-value>)",
+        },
+        input: "rgb(var(--ui-input-rgb) / <alpha-value>)",
+        ring: "rgb(var(--ui-ring-rgb) / <alpha-value>)",
         fill: {
           1: "rgba(255, 255, 255, 0.10)",
         },

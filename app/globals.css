@@ -7,10 +7,27 @@
     --surface: #f7f8f6;
     --surface-raised: #ffffff;
     --ink: #152a2d;
-    --ink-muted: #667678;
+    --ink-muted: #5d6f71;
+    --muted: #5d6f71;
+    --muted-strong: #3f5254;
     --line: #e2e9e6;
     --accent: #0f766e;
+    --accent-strong: #0b5f58;
     --accent-soft: #e7f4f0;
+    --ui-primary-rgb: 11 111 98;
+    --ui-primary-fg-rgb: 255 255 255;
+    --ui-secondary-rgb: 231 244 240;
+    --ui-secondary-fg-rgb: 11 95 88;
+    --ui-destructive-rgb: 217 45 32;
+    --ui-destructive-fg-rgb: 255 255 255;
+    --ui-accent-rgb: 226 241 236;
+    --ui-accent-fg-rgb: 11 95 88;
+    --ui-bg-rgb: 255 255 255;
+    --ui-fg-rgb: 21 42 45;
+    --ui-muted-rgb: 226 233 230;
+    --ui-muted-fg-rgb: 93 111 113;
+    --ui-input-rgb: 203 216 212;
+    --ui-ring-rgb: 15 118 110;
   }
 }
 
@@ -90,8 +107,10 @@ textarea {
     @apply w-full rounded-xl border border-gray-300 bg-white px-3 py-3 text-16 text-gray-900 shadow-[0_1px_2px_rgba(16,42,40,0.04)] transition placeholder:text-16 placeholder:text-gray-500 focus:border-teal-700 focus:outline-none focus:ring-4 focus:ring-teal-700/10 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
-  .sheet-content button {
-    @apply focus:ring-0 focus-visible:ring-transparent focus:ring-offset-0 focus-visible:ring-offset-0 focus-visible:outline-none focus-visible:border-none !important;
+  .sheet-content button:focus-visible,
+  .sheet-content a:focus-visible {
+    outline: 2px solid #149581;
+    outline-offset: 2px;
   }
 
   .text14_padding10 {
@@ -233,7 +252,28 @@ textarea {
   }
 
   .recent-transactions-tablist {
-    @apply custom-scrollbar mb-8 flex w-full flex-nowrap;
+    @apply flex h-auto w-full flex-nowrap items-center justify-start gap-2 overflow-x-auto rounded-none p-0;
+    margin-bottom: 1.25rem;
+    background: transparent;
+    scrollbar-width: none;
+  }
+
+  .recent-transactions-tablist::-webkit-scrollbar {
+    display: none;
+  }
+
+  .recent-transactions-tablist [role="tab"] {
+    flex-shrink: 0;
+    height: auto;
+    padding: 0;
+    border-radius: 9999px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .recent-transactions-tablist [role="tab"][data-state="active"] {
+    background: transparent;
+    box-shadow: none;
   }
 
   /* Right sidebar */
@@ -327,7 +367,20 @@ textarea {
   }
 
   .banktab-item {
-    @apply gap-[18px] border-b-2 flex px-2 sm:px-4 py-2 transition-all;
+    @apply flex min-h-11 items-center rounded-full border px-4 transition-colors;
+    border-color: var(--line);
+    background: var(--surface-raised);
+    color: var(--ink-muted);
+  }
+
+  .banktab-item p {
+    color: inherit;
+  }
+
+  .banktab-item.is-active {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    background: var(--accent-soft);
+    color: var(--accent-strong);
   }
 
   /* Mobile nav */
@@ -521,6 +574,7 @@ textarea {
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
     scroll-padding-top: 1rem;
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 
   @media (min-width: 768px) {
@@ -561,6 +615,23 @@ textarea {
 
   .footer_image-mobile {
     @apply relative size-5;
+  }
+
+  .footer-signout {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.875rem;
+    color: var(--ink-muted);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .footer-signout:hover {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
   }
 
   /* Sidebar */
@@ -1473,7 +1544,7 @@ textarea {
   }
 
   .phone-field-select {
-    @apply h-full w-[7.75rem] shrink-0 appearance-none rounded-xl border px-3 pr-7 text-14 font-medium transition;
+    @apply h-full w-[7.75rem] shrink-0 appearance-none rounded-xl border px-3 pr-7 text-16 font-medium transition;
     border-color: var(--line);
     background-color: var(--surface-raised);
     color: var(--ink);
@@ -1774,9 +1845,26 @@ textarea {
     --surface-raised: #122536;
     --ink: #e7f0f4;
     --ink-muted: #a9bdc8;
+    --muted: #a4b9c4;
+    --muted-strong: #c9d9e0;
     --line: #294252;
     --accent: #4fd1b4;
+    --accent-strong: #8df0d8;
     --accent-soft: rgba(79, 209, 180, 0.12);
+    --ui-primary-rgb: 18 146 127;
+    --ui-primary-fg-rgb: 255 255 255;
+    --ui-secondary-rgb: 27 52 69;
+    --ui-secondary-fg-rgb: 231 240 244;
+    --ui-destructive-rgb: 217 45 32;
+    --ui-destructive-fg-rgb: 255 255 255;
+    --ui-accent-rgb: 30 58 78;
+    --ui-accent-fg-rgb: 231 240 244;
+    --ui-bg-rgb: 18 37 54;
+    --ui-fg-rgb: 231 240 244;
+    --ui-muted-rgb: 27 52 69;
+    --ui-muted-fg-rgb: 169 189 200;
+    --ui-input-rgb: 54 83 102;
+    --ui-ring-rgb: 79 209 180;
   }
 
   html[data-theme="dark"] .phone-field-number,
@@ -2338,28 +2426,11 @@ textarea {
     }
 
     .recent-transactions-tablist {
-      height: auto;
       margin-bottom: 1rem;
-      gap: 0.25rem;
-      justify-content: flex-start;
-      padding: 0;
-      overflow-x: auto;
-      background: transparent;
-      scrollbar-width: none;
-    }
-
-    .recent-transactions-tablist::-webkit-scrollbar {
-      display: none;
-    }
-
-    .recent-transactions-tablist [role="tab"] {
-      flex-shrink: 0;
-      padding: 0.375rem 0.5rem;
     }
 
     .banktab-item {
-      gap: 0.5rem;
-      padding: 0.25rem 0.5rem;
+      padding-inline: 0.875rem;
     }
 
     .bank-info {
@@ -2451,8 +2522,10 @@ textarea {
     }
 
     .phone-field-select {
-      width: 5.75rem;
-      padding-left: 0.75rem;
+      width: 6.25rem;
+      padding-left: 0.625rem;
+      padding-right: 1.5rem;
+      background-position: right 0.45rem center;
     }
 
     .phone-field-dial {
@@ -2536,5 +2609,29 @@ textarea {
   .admin-table-scroll {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  html[data-theme="dark"] .footer-signout img {
+    filter: brightness(0) invert(0.88);
+  }
+
+  html[data-theme="dark"] .text-slate-900 {
+    color: #e7f0f4 !important;
+  }
+
+  html[data-theme="dark"] .text-slate-600,
+  html[data-theme="dark"] .text-slate-500 {
+    color: #a9bdc8 !important;
+  }
+
+  html[data-theme="dark"] .footer-signout:hover {
+    background: rgba(79, 209, 180, 0.14);
+  }
+
+  @media (max-width: 767px) {
+    .admin-console {
+      padding: 1rem 1rem 1.5rem;
+      gap: 1.25rem;
+    }
   }
 }

@@ -41,7 +41,8 @@ export default async function Layout({
                 className="size-[34px] shrink-0"
               />
               <span className="root-layout-brand-text truncate text-14 font-semibold text-gray-900 sm:text-16">
-                First Grade Finance
+                First Grade
+                <span className="hidden min-[430px]:inline"> Finance</span>
               </span>
             </Link>
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
