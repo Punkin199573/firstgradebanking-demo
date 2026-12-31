@@ -242,7 +242,12 @@ const EmailCodeSignIn = () => {
   if (stage === "email") {
     return (
       <div className="flex flex-col gap-4">
-        <form onSubmit={handleRequestCode} noValidate className="flex flex-col gap-4">
+        <form
+        onSubmit={handleRequestCode}
+        method="post"
+        noValidate
+        className="flex flex-col gap-4"
+      >
           <div className="form-item">
             <label className="form-label" htmlFor="email-code-address">
               Email address

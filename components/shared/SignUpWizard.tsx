@@ -327,6 +327,7 @@ function SignUpWizard({ initialStep = "welcome" }: { initialStep?: "welcome" | "
             <Form {...form}>
               <form
                 noValidate
+                method="post"
                 className="wizard-card"
                 onSubmit={form.handleSubmit(handleCreateAccount)}
               >

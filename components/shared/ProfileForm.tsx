@@ -177,7 +177,12 @@ const ProfileForm = ({ user }: { user: User }) => {
           </aside>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="profile-form-card">
+            <form
+              onSubmit={form.handleSubmit(onSubmit)}
+              method="post"
+              noValidate
+              className="profile-form-card"
+            >
               <header className="flex flex-col gap-1.5">
                 <h2 className="profile-form-title">Personal details</h2>
                 <p className="profile-form-copy">
