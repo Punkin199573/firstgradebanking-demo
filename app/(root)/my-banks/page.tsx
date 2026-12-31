@@ -42,8 +42,7 @@ const MyBanks = async () => {
                         </dd>
                       </div>
                       <p className="text-10 text-amber-700">
-                        Account details are securely managed and cannot be used for
-                        real deposits, withdrawals, or payments.
+                        Account details are securely managed
                       </p>
                     </dl>
                   </details>
