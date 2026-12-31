@@ -11,6 +11,7 @@ type TawkApi = {
   onLoad?: () => void;
   maximize?: () => void;
   showWidget?: () => void;
+  hideWidget?: () => void;
 };
 
 const TAWK_PROPERTY_ID = "6ad332f98572d134c5b88f11";
@@ -40,6 +41,11 @@ const TawkChat = () => {
   useEffect(() => {
     const tawk = (window.Tawk_API = window.Tawk_API || {});
     tawk.onLoad = () => {
+      // On phones the floating bubble sits on top of the bottom tab bar; the
+      // header support button opens the same chat on demand instead.
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        tawk.hideWidget?.();
+      }
       if (pendingOpen.current && openWidget()) {
         pendingOpen.current = false;
         if (openTimeout.current) clearTimeout(openTimeout.current);
@@ -96,15 +102,6 @@ const TawkChat = () => {
 
   return (
     <>
-      <div className="mobile-support-footer">
-        <button
-          type="button"
-          onClick={requestSupportChat}
-        >
-          <span className="mobile-support-footer__dot" aria-hidden="true" />
-          Chat with First Grade support
-        </button>
-      </div>
       {showFallback && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4"
@@ -115,7 +112,7 @@ const TawkChat = () => {
           <section
             aria-labelledby="support-chat-title"
             aria-modal="true"
-            className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
+            className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"
             role="dialog"
           >
             <div className="flex items-start justify-between gap-4">

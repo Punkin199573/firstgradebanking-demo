@@ -11,7 +11,9 @@ const DoughnutChart = ({ accounts }: DoughnutChartProps) => {
       {
         label: "Banks",
         data: accountsBalances,
-        backgroundColor: ["#FF6384", "#36A2EB", "#FFCE56"],
+        backgroundColor: ["#149581", "#3f6fb0", "#c9913f", "#64748b"],
+        borderWidth: 0,
+        hoverOffset: 3,
       },
     ],
     labels: accountsNames,
@@ -21,7 +23,8 @@ const DoughnutChart = ({ accounts }: DoughnutChartProps) => {
     <Doughnut
       data={data}
       options={{
-        cutout: "60%",
+        cutout: "64%",
+        maintainAspectRatio: true,
         plugins: {
           legend: {
             display: false,

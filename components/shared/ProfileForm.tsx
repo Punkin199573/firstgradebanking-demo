@@ -29,6 +29,27 @@ const profileSchema = z.object({
 
 type ProfileValues = z.infer<typeof profileSchema>;
 
+function renderBreakableEmail(email: string) {
+  const [local, domain] = email.split("@");
+  if (!domain) return email;
+  const domainParts = domain.split(".");
+  return (
+    <>
+      {local}@<wbr />
+      {domainParts.map((part, index) => (
+        <span key={`${part}-${index}`}>
+          {index > 0 ? (
+            <>
+              .<wbr />
+            </>
+          ) : null}
+          {part}
+        </span>
+      ))}
+    </>
+  );
+}
+
 const ProfileForm = ({ user }: { user: User }) => {
   const router = useRouter();
   const [saving, setSaving] = useState(false);
@@ -125,7 +146,9 @@ const ProfileForm = ({ user }: { user: User }) => {
                 </span>
                 <div className="min-w-0">
                   <p className="profile-meta-label">Email address</p>
-                  <p className="profile-meta-value break-all">{user.email}</p>
+                  <p className="profile-meta-value break-words">
+                    {renderBreakableEmail(user.email)}
+                  </p>
                 </div>
               </li>
               <li className="profile-meta-row">
@@ -154,7 +177,12 @@ const ProfileForm = ({ user }: { user: User }) => {
           </aside>
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="profile-form-card">
+            <form
+              onSubmit={form.handleSubmit(onSubmit)}
+              method="post"
+              noValidate
+              className="profile-form-card"
+            >
               <header className="flex flex-col gap-1.5">
                 <h2 className="profile-form-title">Personal details</h2>
                 <p className="profile-form-copy">

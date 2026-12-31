@@ -18,6 +18,7 @@ import {
   formatDateTime,
   removeSpecialCharacters,
 } from "@/lib/utils";
+import TransactionList from "./TransactionList";
 
 const CategoryBadge = ({ category }: CategoryBadgeProps) => {
   const { borderColor, backgroundColor, textColor, chipBackgroundColor } =
@@ -35,8 +36,10 @@ const CategoryBadge = ({ category }: CategoryBadgeProps) => {
 
 const TransactionsTable = ({ transactions }: TransactionTableProps) => {
   return (
-    <div className="transactions-table-scroll">
-      <Table>
+    <>
+      <TransactionList transactions={transactions} />
+      <div className="transactions-table-scroll hidden md:block">
+        <Table>
         <TableHeader className="bg-[#f9fafb]">
           <TableRow>
             <TableHead className="px-2">Transaction</TableHead>
@@ -126,7 +129,8 @@ const TransactionsTable = ({ transactions }: TransactionTableProps) => {
           })}
         </TableBody>
       </Table>
-    </div>
+      </div>
+    </>
   );
 };
 

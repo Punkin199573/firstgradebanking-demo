@@ -215,17 +215,18 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
       <div className="transfer-workspace mx-auto grid w-full max-w-6xl items-start gap-5 xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-6">
         <form
           onSubmit={submit}
-          className="transfer-form-card flex w-full min-w-0 flex-col gap-6 rounded-3xl border border-gray-200 bg-white p-5 shadow-chart sm:p-7"
+          method="post"
+          className="transfer-form-card flex w-full min-w-0 flex-col gap-5 rounded-3xl border border-gray-200 bg-white p-5 shadow-chart sm:gap-6 sm:p-7"
         >
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-gray-100 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4 sm:gap-4 sm:pb-5">
         <div>
-          <p className="text-11 font-semibold uppercase tracking-[0.14em] text-teal-700">
+          <p className="hidden text-11 font-semibold uppercase tracking-[0.14em] text-teal-700 sm:block">
             Transfer details
           </p>
-          <h2 className="mt-1 text-20 font-semibold tracking-tight text-gray-900">
+          <h2 className="text-18 font-semibold tracking-tight text-gray-900 sm:mt-1 sm:text-20">
             Create a transfer
           </h2>
-          <p className="mt-1 text-13 leading-5 text-gray-600">
+          <p className="mt-1 hidden text-13 leading-5 text-gray-600 sm:block">
             Choose where the request should go and review the details.
           </p>
         </div>
@@ -329,7 +330,7 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
         >
           {accounts.map((account) => (
             <option key={account.id} value={account.id}>
-              {account.name} · {formatAmount(account.currentBalance)}
+              {account.name}
             </option>
           ))}
         </select>
@@ -351,7 +352,7 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
                   value={account.id}
                   disabled={account.id === senderAccountId}
                 >
-                  {account.name} · {formatAmount(account.currentBalance)}
+                  {account.name}
                 </option>
               ))}
             </select>
@@ -497,16 +498,16 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
 
       <Button
         type="submit"
-        className="payment-transfer_btn min-h-12 rounded-xl !text-15"
+        className="payment-transfer_btn min-h-12 w-full gap-2 rounded-xl !text-15"
         disabled={isLoading}
       >
         {isLoading ? (
           <>
-            <Loader2 size={20} className="animate-spin" /> &nbsp; Submitting...
+            <Loader2 size={20} className="animate-spin" /> Submitting...
           </>
         ) : (
           <>
-            <ArrowDownUp size={18} /> &nbsp;
+            <ArrowDownUp size={18} aria-hidden="true" />
             {destination === "external"
               ? "Submit pending transfer request"
               : "Submit pending transfer"}
@@ -753,8 +754,18 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button
                 type="button"
+                className="min-h-12 w-full"
+                onClick={() => {
+                  setReceipt(null);
+                  router.push("/transaction-history");
+                }}
+              >
+                View activity
+              </Button>
+              <Button
+                type="button"
                 variant="outline"
-                className="w-full"
+                className="min-h-12 w-full"
                 disabled={checkingStatus}
                 onClick={async () => {
                   setCheckingStatus(true);
@@ -800,18 +811,8 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
               </Button>
               <Button
                 type="button"
-                className="w-full"
-                onClick={() => {
-                  setReceipt(null);
-                  router.push("/transaction-history");
-                }}
-              >
-                View activity
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
+                variant="ghost"
+                className="min-h-11 w-full text-14 font-semibold text-gray-600"
                 onClick={() => setReceipt(null)}
               >
                 Close

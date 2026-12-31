@@ -106,7 +106,12 @@ const AuthForm = ({ type = "sign-in", linkErrorMessage }: AuthFormProps) => {
 
         <TabsContent value="password" className="mt-6">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="flex flex-col gap-5">
+            <form
+              onSubmit={form.handleSubmit(onSubmit)}
+              method="post"
+              noValidate
+              className="flex flex-col gap-5"
+            >
               <CustomInput
                 control={form.control}
                 name="email"
