@@ -17,6 +17,7 @@ const TransferFunds = async () => {
   return (
     <section className="payment-transfer">
       <HeaderBox
+        kicker="Move money"
         title="Transfer funds"
         subtext="Set up a transfer between your accounts or another institution."
       />

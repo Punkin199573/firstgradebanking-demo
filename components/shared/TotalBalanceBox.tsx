@@ -20,7 +20,7 @@ const TotalBalanceBox = ({
             <p className="section-kicker">Total balance</p>
             <span className="account-count">{totalBanks} {totalBanks === 1 ? "account" : "accounts"}</span>
           </div>
-          <div className="total-balance-amount flex-center gap-2">
+          <div className="total-balance-amount flex items-center gap-2">
             <AnimatedCounter amount={totalCurrentBalance} />
           </div>
           <p className="total-balance-label">Across your First Grade accounts</p>

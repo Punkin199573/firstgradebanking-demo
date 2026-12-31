@@ -153,7 +153,7 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
 
   return (
     <section className="admin-console flex h-full w-full flex-col gap-7 overflow-y-auto bg-gray-25 p-5 sm:p-8">
-      <header className="admin-hero relative overflow-hidden rounded-3xl p-6 text-white sm:p-9">
+      <header className="admin-hero relative overflow-hidden rounded-3xl p-5 text-white sm:p-9">
         <div className="relative z-10 max-w-3xl">
           <p className="text-12 font-semibold uppercase tracking-[0.2em] text-teal-200">
             First Grade Finance · Operations
@@ -173,16 +173,10 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
         <div aria-hidden="true" className="admin-hero-orbit" />
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Metric label="Registered profiles" value={String(data.users.length)} />
-        <Metric
-          label="Accounts"
-          value={String(data.accounts.length)}
-        />
-        <Metric
-          label="Ledger entries"
-          value={String(data.transactions.length)}
-        />
+      <div className="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <Metric label="Profiles" value={String(data.users.length)} />
+        <Metric label="Accounts" value={String(data.accounts.length)} />
+        <Metric label="Ledger entries" value={String(data.transactions.length)} />
       </div>
 
       {notice && (
@@ -206,7 +200,7 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
-          <div className="mt-4 flex max-h-[560px] flex-col gap-2 overflow-y-auto">
+          <div className="mt-4 flex max-h-64 flex-col gap-2 overflow-y-auto sm:max-h-[560px]">
             {filteredUsers.map((user) => (
               <button
                 key={user.id}
@@ -594,8 +588,11 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
                 Ledger entries for {selectedUser?.email ?? "the selected user"}.
                 Choose a row to load it into the status editor above.
               </p>
+              <p className="mt-2 text-11 font-medium text-teal-700 sm:hidden">
+                Swipe the table sideways to see every column.
+              </p>
             </div>
-            <div className="max-h-[440px] overflow-auto">
+            <div className="admin-table-scroll max-h-[440px] overflow-y-auto">
               <table className="w-full min-w-[640px] text-left text-12">
                 <thead className="sticky top-0 bg-gray-25 text-gray-600">
                   <tr>
@@ -717,11 +714,13 @@ export default function AdminDashboard({ data }: { data: AdminData }) {
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-chart">
-      <p className="text-12 font-medium uppercase tracking-wide text-gray-500">
+    <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-chart sm:p-5">
+      <p className="text-10 font-medium uppercase leading-tight tracking-wide text-gray-500 sm:text-12">
         {label}
       </p>
-      <p className="mt-2 text-30 font-semibold text-gray-900">{value}</p>
+      <p className="mt-1.5 text-20 font-semibold tabular-nums text-gray-900 sm:mt-2 sm:text-30">
+        {value}
+      </p>
     </div>
   );
 }

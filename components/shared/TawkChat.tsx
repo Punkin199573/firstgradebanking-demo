@@ -96,15 +96,6 @@ const TawkChat = () => {
 
   return (
     <>
-      <div className="mobile-support-footer">
-        <button
-          type="button"
-          onClick={requestSupportChat}
-        >
-          <span className="mobile-support-footer__dot" aria-hidden="true" />
-          Chat with First Grade support
-        </button>
-      </div>
       {showFallback && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4"

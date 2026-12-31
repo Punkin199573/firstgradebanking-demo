@@ -497,16 +497,16 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
 
       <Button
         type="submit"
-        className="payment-transfer_btn min-h-12 rounded-xl !text-15"
+        className="payment-transfer_btn min-h-12 w-full gap-2 rounded-xl !text-15"
         disabled={isLoading}
       >
         {isLoading ? (
           <>
-            <Loader2 size={20} className="animate-spin" /> &nbsp; Submitting...
+            <Loader2 size={20} className="animate-spin" /> Submitting...
           </>
         ) : (
           <>
-            <ArrowDownUp size={18} /> &nbsp;
+            <ArrowDownUp size={18} aria-hidden="true" />
             {destination === "external"
               ? "Submit pending transfer request"
               : "Submit pending transfer"}
@@ -753,8 +753,18 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button
                 type="button"
+                className="min-h-12 w-full"
+                onClick={() => {
+                  setReceipt(null);
+                  router.push("/transaction-history");
+                }}
+              >
+                View activity
+              </Button>
+              <Button
+                type="button"
                 variant="outline"
-                className="w-full"
+                className="min-h-12 w-full"
                 disabled={checkingStatus}
                 onClick={async () => {
                   setCheckingStatus(true);
@@ -800,18 +810,8 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
               </Button>
               <Button
                 type="button"
-                className="w-full"
-                onClick={() => {
-                  setReceipt(null);
-                  router.push("/transaction-history");
-                }}
-              >
-                View activity
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
+                variant="ghost"
+                className="min-h-11 w-full text-14 font-semibold text-gray-600"
                 onClick={() => setReceipt(null)}
               >
                 Close
